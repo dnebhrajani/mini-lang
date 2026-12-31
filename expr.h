@@ -55,6 +55,8 @@ extern expr *make_expr(char op, expr *left, expr *right);
 
 extern int eval(expr *root);
 
+extern int finduse(const char *v, const expr *e);
+
 extern void print_expr(const expr *root);
 
 extern void destroy_expr(expr *root);

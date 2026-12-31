@@ -1,13 +1,20 @@
 //--------------------------------------------------------------------------------
 // Module: prog
-// File: prog.c
+// File: minilang.c
 // Description:
 //      Implementation of a program as an ordered list of statements.
 //--------------------------------------------------------------------------------
 
-#include "prog.h"
+#include "minilang.h"
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
+
+typedef struct {
+  char *name;
+  bool initialized;
+} check_entry;
+
 
 static void destroy_stmt_wrapper(void *data) {
   destroy_stmt((stmt *)data);
@@ -49,6 +56,7 @@ void prog_add_stmt(prog *p, stmt *s) {
   p->stmts = lladd(p->stmts, s);
 }
 
+
 //--------------------------------------------------------------------------------
 // Function: exec_prog
 //
@@ -85,4 +93,14 @@ void destroy_prog(prog *p) {
   }
   lldestroy(p->stmts, destroy_stmt_wrapper);
   free(p);
+}
+
+prog *y_prog = NULL;
+int y_lineno = 1;
+
+int main(int argc, char **argv) {
+  minilangwrap();
+  minilangparse();
+
+  exit(0);
 }

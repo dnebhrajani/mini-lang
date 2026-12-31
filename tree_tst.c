@@ -1,5 +1,5 @@
 #include "expr.h"
-#include "prog.h"
+#include "minilang.h"
 #include "stmt.h"
 #include "symtab.h"
 #include <stdio.h>

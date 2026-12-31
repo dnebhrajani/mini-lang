@@ -211,6 +211,39 @@ int eval(expr *root) {
   }
 }
 
+//------------------------------------------------------------------------------
+// Function Name: finduse()
+//
+// Description:
+//      Finds if a variable v is used in an expression e. Returns 1 if found,
+//      0 otherwise.
+//------------------------------------------------------------------------------
+int finduse(const char *v, const expr *e) {
+  if (!e) { /* No expression search */
+    fprintf(stderr, "Internal Error: Please report context and error code E01.\n");
+    exit(EXIT_FAILURE);
+  }
+  if (!v || v[0] == '\0') {
+    return 0;
+  }
+
+  if (e->type == EXPR_VARIABLE) {
+    return (e->name != NULL && strcmp(e->name, v) == 0);
+  }
+
+  /* Check LHS of unary/binary expression */
+  if (e->left && finduse(v, e->left)) {
+    return 1;
+  }
+
+  /* Check RHS of binary expression */
+  if (e->right && finduse(v, e->right)) {
+    return 1;
+  }
+
+  return 0;
+}
+
 //--------------------------------------------------------------------------------
 // Function: print_expr
 //
